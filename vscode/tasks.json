@@ -1,0 +1,39 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "cmake: configure",
+      "type": "shell",
+      "command": "cmake -S . -B build",
+      "problemMatcher": []
+    },
+    {
+      "label": "cmake: build",
+      "type": "shell",
+      "command": "cmake --build build -j",
+      "dependsOn": ["cmake: configure"],
+      "problemMatcher": []
+    },
+    {
+      "label": "run: harness",
+      "type": "shell",
+      "command": "./build/observer_sim_harness",
+      "dependsOn": ["cmake: build"],
+      "problemMatcher": []
+    },
+    {
+      "label": "ci: check valid",
+      "type": "shell",
+      "command": "python ci/ci_check_manifest.py output/run_valid/run_manifest.json",
+      "dependsOn": ["run: harness"],
+      "problemMatcher": []
+    },
+    {
+      "label": "ci: check terminated",
+      "type": "shell",
+      "command": "python ci/ci_check_manifest.py output/run_terminated/run_manifest.json",
+      "dependsOn": ["run: harness"],
+      "problemMatcher": []
+    }
+  ]
+}

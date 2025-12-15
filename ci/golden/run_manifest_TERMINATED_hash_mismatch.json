@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "GOLDEN_TERMINATED",
+  "build": { "mode": "MVP_PACKAGED" },
+  "settings": {
+    "baseline_visual": { "resolution": { "w": 1920, "h": 1080 }, "fov_h_deg": 90 },
+    "logging": { "frame_hash_algorithm": "XXH3_128", "hash_match_gate": true }
+  },
+  "status": {
+    "state": "TERMINATED",
+    "termination": { "occurred": true, "termination_timestamp_utc": "T", "initiator": "HashGate" },
+    "invalid_reason": "Hash mismatch detected: input_to_perception != logged_frame",
+    "reason_codes": ["IN_HASH_MISMATCH"]
+  },
+  "summary_metrics": { "integrity": { "frames_total": 1, "hash_mismatch_count": 1 } },
+  "frame_index": { "first": 0, "last": 0, "count": 1, "dropped_frames_count": 0 },
+  "per_frame": [
+    {
+      "frame_index": 0,
+      "hashes": { "input_to_perception": "A", "logged_frame": "B", "match": false },
+      "camera": { "active_camera_id": "Cam_FP_01", "parent_id": "HeadAnchor_01", "relative_transform_constant": true },
+      "perception": { "status": "DROPPED", "latency_ms": 0, "compute_ms": 0 },
+      "violations": ["IN_HASH_MISMATCH"]
+    }
+  ]
+}

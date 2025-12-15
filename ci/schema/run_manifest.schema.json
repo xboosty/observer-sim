@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/sim/run_manifest.schema.json",
+  "title": "Observer-Centered Simulation Run Manifest",
+  "type": "object",
+  "required": ["schema_version","run_id","build","settings","status","summary_metrics","frame_index","per_frame"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "run_id": { "type": "string", "minLength": 1 },
+    "build": {
+      "type": "object",
+      "required": ["mode"],
+      "properties": { "mode": { "type": "string", "enum": ["DEV","MVP_PACKAGED"] } },
+      "additionalProperties": true
+    },
+    "settings": {
+      "type": "object",
+      "required": ["baseline_visual","logging"],
+      "properties": {
+        "baseline_visual": {
+          "type": "object",
+          "required": ["resolution","fov_h_deg"],
+          "properties": {
+            "resolution": { "type": "object", "required": ["w","h"], "properties": { "w": { "type": "integer", "minimum": 1 }, "h": { "type": "integer", "minimum": 1 } }, "additionalProperties": true },
+            "fov_h_deg": { "type": "number", "minimum": 1, "maximum": 179 }
+          },
+          "additionalProperties": true
+        },
+        "logging": {
+          "type": "object",
+          "required": ["frame_hash_algorithm","hash_match_gate"],
+          "properties": { "frame_hash_algorithm": { "type": "string" }, "hash_match_gate": { "type": "boolean", "const": true } },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "status": {
+      "type": "object",
+      "required": ["state","termination","reason_codes"],
+      "properties": {
+        "state": { "type": "string", "enum": ["VALID","INVALID","TERMINATED"] },
+        "termination": { "type": "object", "required": ["occurred"], "properties": { "occurred": { "type": "boolean" }, "initiator": { "type": ["string","null"] } }, "additionalProperties": true },
+        "reason_codes": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": true
+    },
+    "summary_metrics": {
+      "type": "object",
+      "required": ["integrity"],
+      "properties": {
+        "integrity": {
+          "type": "object",
+          "required": ["frames_total","hash_mismatch_count"],
+          "properties": { "frames_total": { "type": "integer", "minimum": 0 }, "hash_mismatch_count": { "type": "integer", "minimum": 0 } },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "frame_index": {
+      "type": "object",
+      "required": ["first","last","count"],
+      "properties": { "first": { "type": "integer", "minimum": 0 }, "last": { "type": "integer", "minimum": 0 }, "count": { "type": "integer", "minimum": 0 } },
+      "additionalProperties": true
+    },
+    "per_frame": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["frame_index","hashes","camera","perception","violations"],
+        "properties": {
+          "frame_index": { "type": "integer", "minimum": 0 },
+          "hashes": { "type": "object", "required": ["input_to_perception","logged_frame","match"], "properties": { "input_to_perception": { "type": "string" }, "logged_frame": { "type": "string" }, "match": { "type": "boolean" } }, "additionalProperties": true },
+          "camera": { "type": "object", "required": ["active_camera_id","parent_id","relative_transform_constant"], "properties": { "active_camera_id": { "type": "string" }, "parent_id": { "type": "string" }, "relative_transform_constant": { "type": "boolean" } }, "additionalProperties": true },
+          "perception": { "type": "object", "required": ["status","latency_ms","compute_ms"], "properties": { "status": { "type": "string", "enum": ["OK","DROPPED"] }, "latency_ms": { "type": "number", "minimum": 0 }, "compute_ms": { "type": "number", "minimum": 0 } }, "additionalProperties": true },
+          "violations": { "type": "array", "items": { "type": "string" } }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,11 @@
+
+## `.gitignore`
+```gitignore
+/build/
+/output/
+/.vscode/
+/.DS_Store
+*.user
+*.suo
+*.log
+*.tmp

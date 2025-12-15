@@ -1,0 +1,14 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug Harness",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/observer_sim_harness",
+      "cwd": "${workspaceFolder}",
+      "MIMode": "gdb",
+      "externalConsole": false
+    }
+  ]
+}
